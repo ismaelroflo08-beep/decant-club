@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <meta name="description" content="Perfumería árabe en decants de 10 ml. Descubrí fragancias únicas y recibí tu pedido en cualquier departamento de Uruguay.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DECANT CLUB — Perfumería árabe en decants">
+  <meta property="og:description" content="Fragancias árabes, elegidas para descubrir. Decants de 10 ml con envíos a todo Uruguay.">
+  <meta property="og:image" content="assets/logo-decant-club.jpg">
+  <meta property="og:locale" content="es_UY">
+  <title>DECANT CLUB — Perfumería árabe en decants</title>
+  <link rel="icon" href="assets/logo-decant-club.jpg" type="image/jpeg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090807;
+      --surface: #14110f;
+      --raised: #211a14;
+      --text: #fbf6ed;
+      --muted: #c8b89e;
+      --gold: #ebb95c;
+      --amber: #b97827;
+      --line: rgba(235, 185, 92, .18);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+    body.locked { overflow: hidden; }
+    button, select, input { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow { color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .serif { font-family: var(--serif); }
+    .announcement { padding: 10px 20px; background: var(--raised); color: var(--muted); text-align: center; font-size: .68rem; letter-spacing: .14em; }
+    .announcement strong { color: var(--gold); font-weight: 600; }
+    header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(16px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img, .brand canvas { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
+    .brand-name { font-family: var(--serif); font-size: .95rem; letter-spacing: .13em; }
+    .brand-sub { display: block; margin-top: 3px; color: var(--muted); font-size: .55rem; letter-spacing: .2em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); color: var(--muted); font-size: .78rem; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-tools { display: flex; align-items: center; gap: 12px; }
+    .theme-select { max-width: 142px; border: 0; background: transparent; color: var(--muted); font-size: .68rem; }
+    .theme-select option { background: var(--surface); }
+    .icon-button { min-width: 42px; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; }
+    .icon-button:hover { border-color: var(--gold); color: var(--gold); }
+    .cart-count { min-width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: #17110a; font-size: .65rem; font-weight: 700; }
+
+    .hero { min-height: 590px; display: grid; align-items: center; position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
+    .hero::after { position: absolute; z-index: -1; top: -20%; right: -8%; width: min(64vw, 760px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; box-shadow: 0 0 0 60px rgba(235,185,92,.018), 0 0 0 120px rgba(235,185,92,.018), inset 0 0 120px rgba(185,120,39,.08); content: ""; }
+    .hero-inner { padding-block: 84px 104px; }
+    .hero .eyebrow { display: flex; align-items: center; gap: 12px; }
+    .hero .eyebrow::before { width: 34px; height: 1px; background: var(--gold); content: ""; }
+    h1 { max-width: 720px; margin: 23px 0 17px; font-family: var(--serif); font-size: clamp(3rem, 8vw, 6.9rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .hero-copy { max-width: 430px; color: var(--muted); font-size: .95rem; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 23px; border: 1px solid var(--gold); border-radius: 2px; background: var(--gold); color: #17110a; cursor: pointer; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
+    .button:hover { border-color: var(--text); background: var(--text); }
+    .button.secondary { background: transparent; color: var(--text); }
+    .button.secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .button.small { min-height: 38px; padding-inline: 15px; font-size: .65rem; }
+    .hero-note { position: absolute; right: 7%; bottom: 56px; color: var(--muted); font-family: var(--serif); font-size: .8rem; font-style: italic; }
+    .hero-note strong { display: block; margin-bottom: 6px; color: var(--gold); font-family: var(--sans); font-size: .62rem; font-style: normal; letter-spacing: .17em; text-transform: uppercase; }
+
+    .benefits { border-bottom: 1px solid var(--line); }
+    .benefit-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .benefit { padding: 22px 18px; border-right: 1px solid var(--line); text-align: center; }
+    .benefit:last-child { border: 0; }
+    .benefit strong { display: block; font-size: .73rem; font-weight: 600; }
+    .benefit span { display: block; margin-top: 5px; color: var(--muted); font-size: .66rem; }
+
+    section { scroll-margin-top: 100px; }
+    .collection { padding-block: 92px 100px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 34px; }
+    .section-heading h2, .pack-copy h2 { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 400; letter-spacing: -.035em; }
+    .section-heading p { max-width: 360px; margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.8; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .product-card { overflow: hidden; border: 1px solid var(--line); background: var(--surface); transition: transform .25s, border-color .25s; }
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(235,185,92,.55); }
+    .product-image { position: relative; overflow: hidden; aspect-ratio: 4 / 4.65; background: var(--raised); }
+    .product-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .4s; }
+    .product-card:hover .product-image img { transform: scale(1.035); }
+    .product-badge { position: absolute; top: 12px; left: 12px; padding: 6px 9px; background: rgba(9,8,7,.78); color: var(--gold); font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; }
+    .product-info { padding: 16px; }
+    .product-brand { color: var(--muted); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; }
+    .product-info h3 { min-height: 42px; margin: 8px 0 13px; font-family: var(--serif); font-size: 1.14rem; font-weight: 500; line-height: 1.25; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { color: var(--gold); font-size: .83rem; font-weight: 600; }
+    .price small { color: var(--muted); font-size: .64rem; font-weight: 400; }
+    .add-button { width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--gold); cursor: pointer; font-size: 1.2rem; }
+    .add-button:hover { background: var(--gold); color: #17110a; }
+
+    .pack-section { padding-block: 0 96px; }
+    .pack-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 46px; padding: clamp(26px, 5vw, 54px); border: 1px solid rgba(235,185,92,.38); background: radial-gradient(ellipse at 90% 10%, rgba(185,120,39,.15), transparent 48%), var(--surface); }
+    .pack-panel::after { position: absolute; top: -125px; right: -100px; width: 280px; height: 280px; border: 1px solid var(--line); border-radius: 50%; content: ""; pointer-events: none; }
+    .pack-copy { position: relative; z-index: 1; }
+    .pack-price { margin: 18px 0; color: var(--gold); font-family: var(--serif); font-size: 2rem; }
+    .pack-copy p { max-width: 370px; color: var(--muted); font-size: .78rem; line-height: 1.8; }
+    .pack-slots { display: grid; gap: 11px; align-content: center; }
+    .pack-slot { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 12px; }
+    .slot-number { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--gold); font-family: var(--serif); }
+    .pack-slot select, .checkout-fields select, .checkout-fields input, .admin-tools select, .admin-tools input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); color: var(--text); font-size: .75rem; }
+    select:focus, input:focus { outline: 1px solid var(--gold); outline-offset: 1px; }
+    .pack-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 7px; }
+    .pack-hint { min-height: 18px; color: var(--muted); font-size: .68rem; }
+
+    .shipping { padding-block: 76px; border-block: 1px solid var(--line); background: var(--surface); }
+    .shipping-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .shipping h2 { margin: 10px 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; }
+    .shipping p { max-width: 450px; color: var(--muted); font-size: .8rem; line-height: 1.8; }
+    .shipping-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .shipping-list span { padding: 10px 13px; border: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
+
+    footer { padding-block: 35px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .68rem; }
+    .footer-row a:hover { color: var(--gold); }
+    .footer-brand { color: var(--text); font-family: var(--serif); letter-spacing: .12em; }
+
+    .overlay { position: fixed; z-index: 10; inset: 0; visibility: hidden; background: rgba(0,0,0,.62); opacity: 0; transition: opacity .25s, visibility .25s; }
+    .overlay.open { visibility: visible; opacity: 1; }
+    .drawer { position: absolute; top: 0; right: 0; width: min(470px, 100%); height: 100%; display: flex; flex-direction: column; padding: 25px; background: var(--surface); transform: translateX(100%); transition: transform .3s; }
+    .overlay.open .drawer { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .drawer-head h2 { margin: 0; font-family: var(--serif); font-size: 1.7rem; font-weight: 400; }
+    .cart-items { flex: 1; overflow: auto; padding-block: 12px; }
+    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+    .cart-item strong { display: block; font-family: var(--serif); font-size: .97rem; font-weight: 500; }
+    .cart-item small { display: block; margin-top: 5px; color: var(--muted); font-size: .66rem; }
+    .cart-item-price { color: var(--gold); font-size: .76rem; }
+    .remove-button { margin-top: 8px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: .65rem; text-decoration: underline; }
+    .empty-cart { padding: 30px 0; color: var(--muted); font-size: .8rem; text-align: center; }
+    .checkout-fields { display: grid; gap: 9px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .checkout-fields label { display: grid; gap: 6px; color: var(--muted); font-size: .66rem; }
+    .cart-total { display: flex; justify-content: space-between; padding: 18px 0; font-size: .85rem; }
+    .cart-total strong { color: var(--gold); font-size: 1rem; }
+    .checkout-button { width: 100%; }
+    .cart-note { margin: 10px 0 0; color: var(--muted); font-size: .62rem; line-height: 1.6; text-align: center; }
+    .toast { position: fixed; z-index: 20; right: 20px; bottom: 20px; max-width: calc(100% - 40px); padding: 13px 17px; border: 1px solid var(--line); background: var(--raised); color: var(--text); font-size: .75rem; opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .admin-panel { display: none; position: fixed; z-index: 8; right: 16px; bottom: 16px; width: min(370px, calc(100% - 32px)); padding: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 15px 50px #0009; }
+    .admin-panel.open { display: block; }
+    .admin-panel h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 1.2rem; font-weight: 400; }
+    .admin-tools { display: grid; gap: 10px; }
+    .admin-status { min-height: 17px; color: var(--muted); font-size: .66rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 850px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+      .hero { min-height: 530px; }
+      .hero-note { right: 5%; bottom: 28px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 30px, 440px); }
+      .announcement { font-size: .57rem; }
+      .nav { min-height: 66px; }
+      .brand-name { font-size: .78rem; }
+      .brand-sub { font-size: .48rem; }
+      .brand img, .brand canvas { width: 37px; height: 37px; }
+      .theme-select { width: 28px; padding: 0; color: transparent; }
+      .theme-select option { color: var(--text); }
+      .nav-tools { gap: 7px; }
+      .hero { min-height: 490px; }
+      .hero-inner { padding-block: 72px 92px; }
+      .hero-copy { max-width: 335px; font-size: .85rem; }
+      .hero-note { bottom: 20px; left: 20px; right: auto; }
+      .benefit { padding: 16px 5px; }
+      .benefit strong { font-size: .61rem; }
+      .benefit span { font-size: .58rem; }
+      .collection { padding-block: 68px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
+      .section-heading p { font-size: .74rem; }
+      .product-grid { gap: 10px; }
+      .product-info { padding: 12px; }
+      .product-info h3 { min-height: 42px; font-size: .98rem; }
+      .product-badge { top: 8px; left: 8px; padding: 5px 7px; font-size: .49rem; }
+      .pack-section { padding-bottom: 68px; }
+      .pack-panel { grid-template-columns: 1fr; gap: 23px; padding: 24px 18px; }
+      .pack-copy h2 { font-size: 2.2rem; }
+      .shipping { padding-block: 58px; }
+      .shipping-inner { grid-template-columns: 1fr; gap: 20px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .drawer { padding: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement"><strong>ENVÍOS A TODO URUGUAY</strong> &nbsp;·&nbsp; Tu próxima fragancia favorita, en 10 ml</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="DECANT CLUB, inicio">
+        <img id="brand-logo" src="assets/logo-decant-club.jpg" alt="Logo DECANT CLUB" width="43" height="43">
+        <span class="brand-name">DECANT CLUB<span class="brand-sub">FRAGANCIAS PARA DESCUBRIR</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#coleccion">Colección</a>
+        <a href="#pack">Pack x 3</a>
+        <a href="#envios">Envíos</a>
+      </nav>
+      <div class="nav-tools">
+        <label class="sr-only" for="theme-picker">Elegir paleta</label>
+        <select class="theme-select" id="theme-picker" aria-label="Elegir paleta de color">
+          <option value="oud">Oud &amp; Azafrán</option>
+          <option value="emerald">Esmeralda Árabe</option>
+          <option value="burgundy">Borgoña &amp; Oud</option>
+        </select>
+        <button class="icon-button" id="open-cart" type="button" aria-label="Abrir carrito">
+          <span aria-hidden="true">Bolsa</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <span class="eyebrow">El arte de descubrir</span>
+        <h1 id="hero-title">Un mundo de aromas.<br><em>10 ml a la vez.</em></h1>
+        <p class="hero-copy">Perfumería árabe seleccionada para explorar sin apuro. Encontrá tu próxima firma olfativa, una esencia a la vez.</p>
+        <div class="hero-actions">
+          <a class="button" href="#coleccion">Explorar colección</a>
+          <a class="button secondary" href="#pack">Descubrir el pack x 3</a>
+        </div>
+      </div>
+      <div class="hero-note"><strong>Una selección, dos mundos</strong>Clásicos y ediciones premium</div>
+    </section>
+
+    <section class="benefits" aria-label="Beneficios">
+      <div class="wrap benefit-row">
+        <div class="benefit"><strong>10 ml por decant</strong><span>El tamaño ideal para descubrir</span></div>
+        <div class="benefit"><strong>Envíos a todo Uruguay</strong><span>Elegí tu agencia al comprar</span></div>
+        <div class="benefit"><strong>Atención personalizada</strong><span>Coordinamos por WhatsApp</span></div>
+      </div>
+    </section>
+
+    <section class="collection wrap" id="coleccion" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">Curaduría DECANT CLUB</span><h2 id="collection-title">La colección</h2></div>
+        <p>Ocho fragancias árabes para conocer de cerca. Cada decant contiene 10 ml y viene listo para acompañarte.</p>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="pack-section wrap" id="pack" aria-labelledby="pack-title">
+      <div class="pack-panel">
+        <div class="pack-copy">
+          <span class="eyebrow">Una invitación a explorar</span>
+          <h2 id="pack-title">El trío perfecto</h2>
+          <div class="pack-price">3 × $U 1.000</div>
+          <p>Elegí tres decants de la Línea Clásica y descubrí más por menos. Combiná tus favoritos; podés repetir fragancia.</p>
+        </div>
+        <div class="pack-slots" aria-label="Elegí tres fragancias clásicas">
+          <label class="pack-slot"><span class="slot-number">1</span><select id="pack-slot-1" aria-label="Fragancia clásica 1"></select></label>
+          <label class="pack-slot"><span class="slot-number">2</span><select id="pack-slot-2" aria-label="Fragancia clásica 2"></select></label>
+          <label class="pack-slot"><span class="slot-number">3</span><select id="pack-slot-3" aria-label="Fragancia clásica 3"></select></label>
+          <div class="pack-actions">
+            <button class="button small" id="add-pack" type="button">Agregar pack</button>
+            <button class="button small secondary" id="clear-pack" type="button">Limpiar</button>
+          </div>
+          <div class="pack-hint" id="pack-hint" aria-live="polite">Elegí tres fragancias para armar tu pack.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shipping" id="envios" aria-labelledby="shipping-title">
+      <div class="wrap shipping-inner">
+        <div>
+          <span class="eyebrow">Desde Montevideo, hasta vos</span>
+          <h2 id="shipping-title">Llegamos a todo Uruguay.</h2>
+          <p>Al finalizar tu pedido elegís departamento y agencia de envío. Coordinamos los detalles contigo por WhatsApp.</p>
+        </div>
+        <div class="shipping-list" aria-label="Agencias disponibles">
+          <span>DAC</span><span>Mirtrans</span><span>UES</span><span>Correo Uruguayo</span><span>Otra agencia</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span class="footer-brand">DECANT CLUB</span>
+      <span>Perfumería árabe en decants de 10 ml · Uruguay</span>
+      <a href="https://www.instagram.com/decant.club.uy/" target="_blank" rel="noopener noreferrer">@decant.club.uy</a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-head">
+        <h2 id="cart-title">Tu selección</h2>
+        <button class="icon-button" id="close-cart" type="button" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <form class="checkout-fields" id="checkout-form">
+        <label>Departamento
+          <select id="department" required>
+            <option value="">Elegí tu departamento</option>
+          </select>
+        </label>
+        <label>Agencia de envío
+          <select id="agency" required>
+            <option value="">Elegí una agencia</option>
+            <option>DAC</option><option>Mirtrans</option><option>UES</option><option>Correo Uruguayo</option><option>Otra agencia</option>
+          </select>
+        </label>
+        <label id="other-agency-label" hidden>Nombre de la agencia
+          <input id="other-agency" type="text" autocomplete="organization" placeholder="Ingresá la agencia">
+        </label>
+      </form>
+      <div class="cart-total"><span>Total de productos</span><strong id="cart-total">$U 0</strong></div>
+      <button class="button checkout-button" id="checkout-button" type="button">Continuar por WhatsApp</button>
+      <p class="cart-note">El costo de envío se coordina con la agencia elegida y no está incluido en el total.</p>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="admin-panel" id="admin-panel" aria-label="Gestor de fotos">
+    <h2>Gestor de fotos</h2>
+    <form class="admin-tools" id="admin-form">
+      <label class="sr-only" for="admin-pin">PIN de administrador</label>
+      <input id="admin-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN de administrador" required>
+      <button class="button small" type="submit">Desbloquear</button>
+      <div id="admin-manager" hidden>
+        <label class="sr-only" for="admin-product">Fragancia</label>
+        <select id="admin-product" aria-label="Elegir fragancia"></select>
+        <label class="sr-only" for="photo-file">Elegir nueva foto</label>
+        <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp">
+        <button class="button small secondary" id="reset-photo" type="button">Restaurar foto original</button>
+      </div>
+      <div class="admin-status" id="admin-status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <script>
+    (() => {
+      "use strict";
+      const CONFIG = Object.freeze({
+        whatsappNumber: "59899734194",
+        adminPin: "7341",
+        imageOverridesKey: "decant-club-image-overrides-v1"
+      });
+      const products = [
+        { id: "hawas-ice", name: "Hawas Ice", maker: "Rasasi", line: "Clásica", price: 390, image: "assets/hawas-ice.jpg" },
+        { id: "bahamas", name: "Odyssey Bahamas", maker: "Armaf", line: "Clásica", price: 390, image: "assets/bahamas.jpg" },
+        { id: "aqua", name: "Odyssey Aqua", maker: "Armaf", line: "Clásica", price: 390, image: "assets/aqua.jpg" },
+        { id: "angham", name: "Lattafa Angham", maker: "Lattafa", line: "Clásica", price: 390, image: "assets/angham.jpg" },
+        { id: "musamam-white", name: "Musamam White Intense", maker: "Lattafa", line: "Premium", price: 410, image: "assets/musamam-white.jpg" },
+        { id: "mandarin-sky", name: "Odyssey Mandarin Sky", maker: "Armaf", line: "Premium", price: 410, image: "assets/mandarin-sky.jpg" },
+        { id: "mega", name: "Odyssey Mega", maker: "Armaf", line: "Premium", price: 410, image: "assets/mega.jpg" },
+        { id: "maleka", name: "Club de Nuit Maleka", maker: "Armaf", line: "Premium", price: 410, image: "assets/maleka.jpg" }
+      ];
+      const departments = [
+        "Artigas", "Canelones", "Cerro Largo", "Colonia", "Durazno", "Flores", "Florida",
+        "Lavalleja", "Maldonado", "Montevideo", "Paysandú", "Río Negro", "Rivera",
+        "Rocha", "Salto", "San José", "Soriano", "Tacuarembó", "Treinta y Tres"
+      ];
+      const themes = {
+        oud: { bg: "#090807", surface: "#14110f", raised: "#211a14", text: "#fbf6ed", muted: "#c8b89e", gold: "#ebb95c", amber: "#b97827" },
+        emerald: { bg: "#07100e", surface: "#101a16", raised: "#172720", text: "#f4f7ef", muted: "#a9c1ad", gold: "#8fc6a2", amber: "#347b58" },
+        burgundy: { bg: "#10090b", surface: "#1c1114", raised: "#2b191c", text: "#fbf1eb", muted: "#c8aaa0", gold: "#e5ae85", amber: "#a64550" }
+      };
+      const storage = {
+        get(key, fallback) {
+          try {
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
+          } catch {
+            return fallback;
+          }
+        },
+        set(key, value) {
+          try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+          } catch {
+            showToast("No pudimos guardar los cambios en este navegador.");
+            return false;
+          }
+        }
+      };
+      const savedCart = storage.get("decant-club-cart-v1", []);
+      let cart = Array.isArray(savedCart) ? savedCart.filter((item) =>
+        item && typeof item.name === "string" && typeof item.detail === "string" &&
+        Number.isSafeInteger(item.price) && [390, 410, 1000].includes(item.price) &&
+        Number.isSafeInteger(item.quantity) && [1, 3].includes(item.quantity)) : [];
+      let imageOverrides = storage.get(CONFIG.imageOverridesKey, {});
+      if (!imageOverrides || typeof imageOverrides !== "object" || Array.isArray(imageOverrides)) imageOverrides = {};
+      imageOverrides = Object.fromEntries(products
+        .filter((product) => typeof imageOverrides[product.id] === "string" &&
+          /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(imageOverrides[product.id]))
+        .map((product) => [product.id, imageOverrides[product.id]]));
+      let toastTimer;
+
+      const $ = (selector) => document.querySelector(selector);
+      const formatPrice = (amount) => `$U ${amount.toLocaleString("es-UY")}`;
+      const productById = (id) => products.find((product) => product.id === id);
+
+      function showToast(message) {
+        const toast = $("#toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function setTheme(themeName) {
+        const theme = themes[themeName] || themes.oud;
+        Object.entries(theme).forEach(([key, value]) => document.documentElement.style.setProperty(`--${key}`, value));
+        storage.set("decant-club-theme-v1", themes[themeName] ? themeName : "oud");
+        drawLogoFallback();
+      }
+
+      function drawLogoFallback() {
+        const image = $("#brand-logo");
+        if (image.complete && image.naturalWidth) return;
+        let canvas = $("#brand-canvas");
+        if (!canvas) {
+          canvas = document.createElement("canvas");
+          canvas.id = "brand-canvas";
+          canvas.width = canvas.height = 120;
+          canvas.setAttribute("role", "img");
+          canvas.setAttribute("aria-label", "DECANT CLUB");
+          image.replaceWith(canvas);
+        }
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        const colors = getComputedStyle(document.documentElement);
+        context.fillStyle = colors.getPropertyValue("--raised").trim();
+        context.fillRect(0, 0, 120, 120);
+        context.strokeStyle = colors.getPropertyValue("--gold").trim();
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(60, 60, 53, 0, Math.PI * 2);
+        context.stroke();
+        context.fillStyle = colors.getPropertyValue("--gold").trim();
+        context.font = "600 27px Georgia";
+        context.textAlign = "center";
+        context.fillText("DC", 60, 69);
+      }
+
+      function productImage(product) {
+        return imageOverrides[product.id] || product.image;
+      }
+
+      function renderProducts() {
+        $("#product-grid").innerHTML = products.map((product) => `
+          <article class="product-card">
+            <div class="product-image">
+              <img src="${productImage(product)}" alt="Decant de 10 ml de ${product.name}" loading="lazy" width="640" height="744">
+              <span class="product-badge">Línea ${product.line}</span>
+            </div>
+            <div class="product-info">
+              <span class="product-brand">${product.maker} · 10 ml</span>
+              <h3>${product.name}</h3>
+              <div class="product-bottom">
+                <span class="price">${formatPrice(product.price)} <small>/ decant</small></span>
+                <button class="add-button" type="button" data-add="${product.id}" aria-label="Agregar ${product.name} al carrito">+</button>
+              </div>
+            </div>
+          </article>`).join("");
+      }
+
+      function fillSelect(select, options, placeholder) {
+        select.innerHTML = `<option value="">${placeholder}</option>` + options.map((item) =>
+          `<option value="${item.id}">${item.name}</option>`).join("");
+      }
+
+      function renderCart() {
+        const items = $("#cart-items");
+        const count = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+        $("#cart-count").textContent = String(count);
+        $("#cart-total").textContent = formatPrice(cart.reduce((total, item) => total + item.price, 0));
+        if (!cart.length) {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.className = "empty-cart";
+          emptyMessage.textContent = "Tu bolsa está esperando una nueva esencia.";
+          items.replaceChildren(emptyMessage);
+          return;
+        }
+        const rows = cart.map((item, index) => {
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          const details = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = item.name;
+          const description = document.createElement("small");
+          description.textContent = item.detail;
+          const remove = document.createElement("button");
+          remove.className = "remove-button";
+          remove.type = "button";
+          remove.dataset.remove = String(index);
+          remove.setAttribute("aria-label", `Quitar ${item.name}`);
+          remove.textContent = "Quitar";
+          details.append(name, description, remove);
+          const price = document.createElement("span");
+          price.className = "cart-item-price";
+          price.textContent = formatPrice(item.price);
+          row.append(details, price);
+          return row;
+        });
+        items.replaceChildren(...rows);
+      }
+
+      function saveCart() {
+        storage.set("decant-club-cart-v1", cart);
+        renderCart();
+      }
+
+      function addProduct(productId) {
+        const product = productById(productId);
+        if (!product) return;
+        cart.push({ name: product.name, detail: `Línea ${product.line} · 10 ml`, price: product.price, quantity: 1 });
+        saveCart();
+        showToast(`${product.name} se agregó a tu bolsa.`);
+      }
+
+      function openCart() {
+        $("#cart-overlay").classList.add("open");
+        $("#cart-overlay").setAttribute("aria-hidden", "false");
+        document.body.classList.add("locked");
+        $("#close-cart").focus();
+      }
+
+      function closeCart() {
+        $("#cart-overlay").classList.remove("open");
+        $("#cart-overlay").setAttribute("aria-hidden", "true");
+        document.body.classList.remove("locked");
+        $("#open-cart").focus();
+      }
+
+      function checkout() {
+        if (!cart.length) {
+          showToast("Agregá al menos una fragancia antes de continuar.");
+          return;
+        }
+        const department = $("#department").value;
+        const agencyChoice = $("#agency").value;
+        const agencyName = agencyChoice === "Otra agencia" ? $("#other-agency").value.trim() : agencyChoice;
+        if (!department || !agencyChoice || !agencyName) {
+          showToast("Completá departamento y agencia de envío.");
+          (!department ? $("#department") : !agencyChoice ? $("#agency") : $("#other-agency")).focus();
+          return;
+        }
+        const number = CONFIG.whatsappNumber.replace(/\D/g, "");
+        if (!number) {
+          showToast("El checkout aún no está configurado. Revisá CONFIG.whatsappNumber en index.html.");
+          return;
+        }
+        const lines = cart.map((item) => `• ${item.name} — ${formatPrice(item.price)}`);
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        const message = [
+          "¡Hola, DECANT CLUB! Quiero hacer este pedido:",
+          "",
+          ...lines,
+          "",
+          `Total de productos: ${formatPrice(total)}`,
+          `Departamento: ${department}`,
+          `Agencia de envío: ${agencyName}`,
+          "",
+          "¿Coordinamos el envío?"
+        ].join("\n");
+        window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      }
+
+      function setupAdmin() {
+        if (new URLSearchParams(location.search).get("admin") !== "1") return;
+        const panel = $("#admin-panel");
+        panel.classList.add("open");
+        fillSelect($("#admin-product"), products, "Elegí una fragancia");
+        $("#admin-form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          const unlocked = $("#admin-pin").value === CONFIG.adminPin;
+          $("#admin-manager").hidden = !unlocked;
+          $("#admin-status").textContent = unlocked ? "Acceso habilitado en este navegador." : "PIN incorrecto.";
+          $("#admin-pin").setAttribute("aria-invalid", String(!unlocked));
+        });
+        $("#photo-file").addEventListener("change", (event) => {
+          const file = event.target.files[0];
+          const productId = $("#admin-product").value;
+          if (!file || $("#admin-manager").hidden) return;
+          if (!productId) {
+            $("#admin-status").textContent = "Elegí primero la fragancia que querés actualizar.";
+            event.target.value = "";
+            return;
+          }
+          if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 1_500_000) {
+            $("#admin-status").textContent = "Usá una imagen JPG, PNG o WebP de hasta 1,5 MB.";
+            event.target.value = "";
+            return;
+          }
+          const reader = new FileReader();
+          reader.addEventListener("load", () => {
+            imageOverrides[productId] = reader.result;
+            if (storage.set(CONFIG.imageOverridesKey, imageOverrides)) {
+              renderProducts();
+              $("#admin-status").textContent = "Foto actualizada y guardada en este navegador.";
+            }
+          });
+          reader.addEventListener("error", () => {
+            $("#admin-status").textContent = "No se pudo leer esa imagen.";
+          });
+          reader.readAsDataURL(file);
+          event.target.value = "";
+        });
+        $("#reset-photo").addEventListener("click", () => {
+          const productId = $("#admin-product").value;
+          if (!productId) {
+            $("#admin-status").textContent = "Elegí primero una fragancia.";
+            return;
+          }
+          delete imageOverrides[productId];
+          if (storage.set(CONFIG.imageOverridesKey, imageOverrides)) {
+            renderProducts();
+            $("#admin-status").textContent = "Se restauró la foto original.";
+          }
+        });
+      }
+
+      departments.forEach((department) => {
+        const option = document.createElement("option");
+        option.value = department;
+        option.textContent = department;
+        $("#department").append(option);
+      });
+      const classics = products.filter((product) => product.line === "Clásica");
+      document.querySelectorAll(".pack-slot select").forEach((select) => fillSelect(select, classics, "Elegí una fragancia"));
+      renderProducts();
+      renderCart();
+      const savedTheme = storage.get("decant-club-theme-v1", "oud");
+      $("#theme-picker").value = themes[savedTheme] ? savedTheme : "oud";
+      setTheme($("#theme-picker").value);
+      $("#theme-picker").addEventListener("change", (event) => setTheme(event.target.value));
+      $("#brand-logo").addEventListener("error", drawLogoFallback, { once: true });
+
+      $("#product-grid").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-add]");
+        if (button) addProduct(button.dataset.add);
+      });
+      $("#cart-items").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-remove]");
+        if (!button) return;
+        cart.splice(Number(button.dataset.remove), 1);
+        saveCart();
+      });
+      $("#open-cart").addEventListener("click", openCart);
+      $("#close-cart").addEventListener("click", closeCart);
+      $("#cart-overlay").addEventListener("click", (event) => {
+        if (event.target === $("#cart-overlay")) closeCart();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && $("#cart-overlay").classList.contains("open")) closeCart();
+      });
+      $("#checkout-button").addEventListener("click", checkout);
+      $("#agency").addEventListener("change", (event) => {
+        const other = event.target.value === "Otra agencia";
+        $("#other-agency-label").hidden = !other;
+        $("#other-agency").required = other;
+      });
+      const packSlots = [...document.querySelectorAll(".pack-slot select")];
+      $("#add-pack").addEventListener("click", () => {
+        const selections = packSlots.map((select) => productById(select.value));
+        if (selections.some((product) => !product)) {
+          $("#pack-hint").textContent = "Elegí una fragancia para cada uno de los tres espacios.";
+          packSlots.find((select) => !select.value).focus();
+          return;
+        }
+        cart.push({
+          name: "Pack x 3 · Línea Clásica",
+          detail: selections.map((product) => product.name).join(" + "),
+          price: 1000,
+          quantity: 3
+        });
+        saveCart();
+        $("#pack-hint").textContent = "Tu pack está en la bolsa. ¡Que empiece el descubrimiento!";
+        showToast("Pack x 3 agregado a tu bolsa por $U 1.000.");
+      });
+      $("#clear-pack").addEventListener("click", () => {
+        packSlots.forEach((select) => { select.value = ""; });
+        $("#pack-hint").textContent = "Elegí tres fragancias para armar tu pack.";
+      });
+      setupAdmin();
+    })();
+  </script>
+</body>
+</html>
